@@ -1,0 +1,54 @@
+name: JarvisOS
+
+options:
+  bundleIdPrefix: com.jarvis
+  deploymentTarget:
+    macOS: "26.0"
+  xcodeVersion: "26.0"
+
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: "2.7.0"
+
+targets:
+  JarvisOS:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Sources/JarvisOS
+    info:
+      path: Sources/JarvisOS/Resources/Info.plist
+      properties:
+        CFBundleName: JarvisOS
+        CFBundleIdentifier: com.jarvis.os
+        CFBundlePackageType: APPL
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: public.app-category.utilities
+        NSHumanReadableCopyright: ""
+        NSPrincipalClass: NSApplication
+        LSUIElement: true
+        BackendSourceRoot: $(SRCROOT)/Backend
+    settings:
+      base:
+        PRODUCT_NAME: JarvisOS
+        PRODUCT_BUNDLE_IDENTIFIER: com.jarvis.os
+        ENABLE_APP_INTENTS_METADATA_GENERATION: NO
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "6.2"
+        SWIFT_STRICT_CONCURRENCY: complete
+        DEAD_CODE_STRIPPING: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        CLANG_CXX_LANGUAGE_STANDARD: "gnu++20"
+        GCC_C_LANGUAGE_STANDARD: gnu17
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+        MACOSX_DEPLOYMENT_TARGET: "26.0"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        COMBINE_HIDPI_IMAGES: YES
+    dependencies:
+      - package: Sparkle
+    entitlements:
+      path: Sources/JarvisOS/JarvisOS.entitlements
